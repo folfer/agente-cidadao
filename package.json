@@ -1,0 +1,32 @@
+{
+  "name": "agente-cidadao",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "packageManager": "pnpm@10.32.1",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@ai-sdk/anthropic": "^4.0.123",
+    "@ai-sdk/deepseek": "^3.0.100",
+    "@ai-sdk/openai": "^4.0.138",
+    "@ai-sdk/openai-compatible": "^3.0.107",
+    "ai": "^7.1.9",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "description": "PT-BR citizen agent answering questions about Brazilian public data (Câmara, IBGE, BrasilAPI) with tool calling, guardrails and an eval",
+  "scripts": {
+    "ask": "tsx --env-file-if-exists=.env src/cli.ts",
+    "eval": "tsx --env-file-if-exists=.env scripts/eval.ts",
+    "typecheck": "tsc --noEmit -p . && tsc --noEmit -p test",
+    "test": "vitest run"
+  }
+}
